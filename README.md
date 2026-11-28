@@ -131,7 +131,6 @@ git clone https://github.com/AkhilaAtelli/CivicVoice.git
 cd CivicVoice
 ```
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
 
 ### Step 2: Create a virtual environment
 
@@ -144,7 +143,7 @@ python -m venv .venv
 **Windows:**
 
 ```bash
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 ```
 
 **macOS/Linux:**
