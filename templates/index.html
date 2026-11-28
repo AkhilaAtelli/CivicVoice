@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicVoice | Speak. Report. Track.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-icon">◉</span> CivicVoice
+  </a>
+  <span class="tagline">Your voice. Your neighbourhood.</span>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <div class="eyebrow">VOICE-FIRST CIVIC ASSISTANT</div>
+    <h1>Make your neighbourhood <span>better.</span></h1>
+    <p>Report a civic issue by speaking naturally. No long forms, no complicated steps.</p>
+
+    <div class="language-row">
+      <label for="language">Choose your language</label>
+      <select id="language">
+        <option value="te-IN">తెలుగు · Telugu</option>
+        <option value="hi-IN">हिन्दी · Hindi</option>
+        <option value="en-IN" selected>English · India</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- STEP 1: REPORT COMPLAINT -->
+  <section class="panel" id="reportPanel">
+
+    <div class="step-title">
+      <span class="step">01</span>
+      <div>
+        <h2>Tell us what happened</h2>
+        <p>Tap the microphone and describe the issue.</p>
+      </div>
+    </div>
+
+    <div class="mic-wrap">
+      <button id="micBtn" class="mic-button" aria-label="Start voice recording">
+        <span>🎙</span>
+      </button>
+
+      <div id="micStatus" class="mic-status">Tap to speak</div>
+      <div class="small-hint">You can also type below if voice input is unavailable.</div>
+    </div>
+
+    <textarea id="description" rows="3"
+      placeholder="Example: There is garbage that has not been collected for three days..."></textarea>
+
+    <div class="field-row">
+      <div>
+        <label for="category">Detected issue</label>
+        <input id="category" readonly placeholder="Detected after you describe the issue">
+      </div>
+      <button id="detectBtn" class="secondary">Identify issue</button>
+    </div>
+
+    <!-- LOCATION INPUT -->
+    <div class="field">
+      <label for="location">Where is the issue?</label>
+
+      <div class="location-row">
+        <input id="location" placeholder="Area, street or landmark">
+        <button id="locationMic" class="secondary" title="Speak location">🎙</button>
+      </div>
+
+      <!-- NEW LOCATION MICROPHONE STATUS -->
+      <p id="locationStatus" class="mic-status" aria-live="polite">
+        Tap the microphone to speak your location.
+      </p>
+    </div>
+
+    <div class="notice">
+      Your complaint will be saved as a demo record. It will not be sent to a government department.
+    </div>
+
+    <button id="reviewBtn" class="primary">
+      Review my complaint <span>→</span>
+    </button>
+
+  </section>
+
+  <!-- STEP 2: REVIEW -->
+  <section class="panel hidden" id="reviewPanel">
+
+    <div class="step-title">
+      <span class="step">02</span>
+      <div>
+        <h2>Review before submitting</h2>
+        <p>Listen to the summary and confirm that it is correct.</p>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-label">YOUR COMPLAINT</div>
+      <p id="reviewDescription"></p>
+
+      <div class="review-label">CATEGORY</div>
+      <strong id="reviewCategory"></strong>
+
+      <div class="review-label">LOCATION</div>
+      <strong id="reviewLocation"></strong>
+    </div>
+
+    <p class="confirm-note">Please confirm before we save this demo complaint.</p>
+
+    <div class="button-row">
+      <button id="backBtn" class="secondary">Edit details</button>
+      <button id="submitBtn" class="primary">Confirm & register</button>
+    </div>
+
+  </section>
+
+  <!-- SUCCESS -->
+  <section class="panel hidden" id="successPanel">
+
+    <div class="success-mark">✓</div>
+    <div class="eyebrow">DEMO COMPLAINT REGISTERED</div>
+
+    <h2>Your voice has been recorded.</h2>
+    <p>Your demo reference number is:</p>
+
+    <div class="reference" id="reference"></div>
+
+    <p class="notice">
+      This is a local prototype record, not an official government complaint.
+    </p>
+
+    <button id="trackThisBtn" class="primary">Track this complaint</button>
+
+  </section>
+
+  <!-- STEP 3: TRACKING -->
+  <section class="panel tracking">
+
+    <div class="step-title">
+      <span class="step">03</span>
+      <div>
+        <h2>Track a complaint</h2>
+        <p>Enter your CivicVoice reference number.</p>
+      </div>
+    </div>
+
+    <div class="location-row">
+      <input id="trackId" placeholder="Example: CV-A1B2C3D4">
+      <button id="trackBtn" class="secondary">Track</button>
+    </div>
+
+    <div id="trackResult" class="track-result" aria-live="polite"></div>
+
+  </section>
+
+  <footer>Built as a voice-first prototype · CivicVoice</footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
