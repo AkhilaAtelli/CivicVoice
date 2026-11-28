@@ -127,8 +127,8 @@ Users can also type these complaints if speech recognition is unavailable.
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd CivicVoice_Round2_Starter
+git clone https://github.com/AkhilaAtelli/CivicVoice.git
+cd CivicVoice
 ```
 
 Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
