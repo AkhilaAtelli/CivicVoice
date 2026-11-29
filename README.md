@@ -174,7 +174,41 @@ http://127.0.0.1:8000/
 
 Allow microphone access when prompted.
 
-## 10. Important Prototype Limitations
+## 10. Run Using Docker
+
+### Prerequisites
+- Docker Desktop installed and running.
+
+### Steps
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/AkhilaAtelli/CivicVoice.git
+cd CivicVoice
+```
+
+2. Build and start CivicVoice:
+
+```bash
+docker compose up --build
+```
+
+3. Open the application in your browser:
+
+```text
+http://localhost:8000
+```
+
+4. Stop the application:
+
+```bash
+docker compose down
+```
+
+Docker automatically installs the required Python dependencies using the provided Dockerfile and requirements.txt.
+
+## 11. Important Prototype Limitations
 
 CivicVoice is currently a working demonstration prototype.
 
@@ -187,7 +221,7 @@ CivicVoice is currently a working demonstration prototype.
 - Edge TTS requires an internet connection.
 - Users should review the recognized complaint before confirming submission.
 
-## 11. Future Enhancements
+## 12. Future Enhancements
 
 - Integration with official municipal grievance portals and APIs.
 - AI-based complaint classification and improved multilingual understanding.
@@ -198,7 +232,7 @@ CivicVoice is currently a working demonstration prototype.
 - Deployment on a public cloud platform.
 - Support for additional Indian languages.
 
-## 12. Project Impact
+## 13. Project Impact
 
 CivicVoice aims to:
 
@@ -208,7 +242,7 @@ CivicVoice aims to:
 - Simplify the complaint registration process.
 - Encourage citizens to report neighbourhood problems.
 
-## 13. Repository Guidelines
+## 14. Repository Guidelines
 
 - Keep the repository public for hackathon judging.
 - Do not upload passwords, API keys or confidential information.
@@ -216,7 +250,7 @@ CivicVoice aims to:
 - Include screenshots or a short demonstration video if useful.
 - Ensure the installation instructions are tested before submission.
 
-## 14. Conclusion
+## 15. Conclusion
 
 CivicVoice demonstrates how voice technology and multilingual interaction can simplify civic grievance reporting.
 
